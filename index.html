@@ -4,61 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090912">
-  <meta name="description" content="WB-PRINTER — программа для печати этикеток ячеек и локальной статистики приёмки на ПВЗ.">
+  <meta name="description" content="WB-PRINTER — премиальная программа для печати этикеток ячеек ПВЗ. Без базы данных, истории и статистики.">
   <title>WB-PRINTER — скачать программу</title>
   <style>
-    :root{color-scheme:dark;--bg:#090912;--panel:#141321;--muted:#a6a4b8;--purple:#8b5cf6;--line:rgba(255,255,255,.09)}
+    :root{color-scheme:dark;--bg:#090912;--muted:#a6a4b8;--line:rgba(255,255,255,.09)}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 5%,rgba(111,55,222,.24),transparent 38%),radial-gradient(ellipse at 5% 70%,rgba(80,48,160,.12),transparent 35%),var(--bg);color:#f7f5ff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    a{color:inherit}
-    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
-    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    a{color:inherit}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.2px}
     .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#a855f7,#5b21b6);box-shadow:0 8px 28px #7028dc55;font-size:19px;font-weight:850}
     .tag{font-size:13px;color:#c5b6f9;border:1px solid #8b5cf644;background:#8b5cf61a;padding:8px 12px;border-radius:99px}
     .header-actions{display:flex;align-items:center;gap:12px}
     .updates-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid #8b5cf655;border-radius:99px;background:#8b5cf61a;color:#e3d8ff;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;transition:background .18s,border-color .18s}
     .updates-link:hover{background:#8b5cf633;border-color:#a78bfa}
-    main{padding:76px 0 54px}
-    .hero{max-width:760px;margin:0 auto;text-align:center}
+    main{padding:76px 0 54px}.hero{max-width:760px;margin:0 auto;text-align:center}
     .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c4b5fd;font-size:13px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase}
     .dot{width:7px;height:7px;border-radius:50%;background:#a78bfa;box-shadow:0 0 14px #a78bfa}
     h1{font-size:clamp(42px,7vw,72px);line-height:1.02;letter-spacing:-2.8px;margin:22px 0 18px}
     .gradient{background:linear-gradient(100deg,#fff 15%,#c4b5fd 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{max-width:620px;margin:0 auto;color:var(--muted);font-size:18px;line-height:1.7}
+    .lead{max-width:650px;margin:0 auto;color:var(--muted);font-size:18px;line-height:1.7}
     .actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:34px 0 14px}
     .btn{min-height:54px;padding:0 23px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:750;transition:transform .18s,box-shadow .18s}
-    .btn:hover{transform:translateY(-2px)}
-    .primary{background:linear-gradient(110deg,#8b5cf6,#6d28d9);box-shadow:0 12px 32px #6d28d955;color:white}
-    .secondary{border:1px solid var(--line);background:#ffffff08;color:#e8e4f5}
-    .fine{font-size:12px;color:#858196}
+    .btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(110deg,#8b5cf6,#6d28d9);box-shadow:0 12px 32px #6d28d955;color:white}
+    .secondary{border:1px solid var(--line);background:#ffffff08;color:#e8e4f5}.fine{font-size:12px;color:#858196}
     .preview{margin:64px auto 0;max-width:850px;border:1px solid #ffffff17;border-radius:24px;padding:12px;background:linear-gradient(145deg,#201a36,#100f1a);box-shadow:0 35px 100px #0008;overflow:hidden}
     .windowbar{height:35px;display:flex;align-items:center;gap:7px;padding:0 8px;color:#a8a2ba;font-size:11px}
     .windowbar i{width:7px;height:7px;border-radius:50%;background:#6b657b}
-    .mock{min-height:270px;border-radius:15px;background:linear-gradient(120deg,#12111d,#191329);display:grid;grid-template-columns:150px 1fr;overflow:hidden}
+    .mock{min-height:290px;border-radius:15px;background:linear-gradient(120deg,#12111d,#191329);display:grid;grid-template-columns:150px 1fr;overflow:hidden}
     .side{padding:22px 13px;border-right:1px solid var(--line);color:#a7a1b7;font-size:12px}
-    .side b{display:block;color:white;background:#713bd5;padding:11px;border-radius:9px;margin:7px 0 13px}
-    .side span{display:block;padding:10px}
-    .content{padding:25px}
-    .content h3{margin:0 0 7px;font-size:22px}
-    .content p{margin:0;color:#a6a1b6;font-size:12px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-    .stat{background:#ffffff08;border:1px solid var(--line);padding:16px;border-radius:12px}
-    .stat strong{font-size:23px;display:block;margin-bottom:5px}
-    .stat small{color:#a6a1b6;font-size:11px}
-    section{padding:30px 0 68px}
-    .section-title{text-align:center;font-size:29px;letter-spacing:-.7px;margin:0 0 12px}
-    .section-sub{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:560px;line-height:1.6}
+    .side b{display:block;color:white;background:#713bd5;padding:11px;border-radius:9px;margin:7px 0 13px}.side span{display:block;padding:10px}
+    .content{padding:25px;display:flex;flex-direction:column;justify-content:center}
+    .content h3{margin:0 0 7px;font-size:22px}.content p{margin:0;color:#a6a1b6;font-size:12px;line-height:1.6}
+    .label-wrap{margin-top:22px;display:flex;align-items:center;justify-content:center;min-height:155px;border:1px solid #ffffff12;background:#ffffff06;border-radius:15px;padding:16px}
+    .label{width:min(280px,100%);min-height:115px;border-radius:9px;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 35px #0005}
+    .label strong{font-size:clamp(34px,5vw,47px);line-height:1.05;font-weight:850;letter-spacing:-1px}.label small{margin-top:7px;color:#555;font-size:10px}
+    section{padding:30px 0 68px}.section-title{text-align:center;font-size:29px;letter-spacing:-.7px;margin:0 0 12px}
+    .section-sub{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:620px;line-height:1.6}
     .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .feature{background:linear-gradient(145deg,#171525,#100f19);border:1px solid var(--line);border-radius:18px;padding:22px}
     .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#8b5cf622;color:#c4b5fd;font-size:20px;margin-bottom:17px}
-    .feature h3{font-size:16px;margin:0 0 8px}
-    .feature p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
-    .requirements{max-width:700px;margin:0 auto;background:#ffffff06;border:1px solid var(--line);border-radius:18px;padding:22px 25px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .feature h3{font-size:16px;margin:0 0 8px}.feature p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+    .requirements{max-width:760px;margin:0 auto;background:#ffffff06;border:1px solid var(--line);border-radius:18px;padding:22px 25px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     .requirements span{color:var(--muted);font-size:14px}
+    .notice{max-width:760px;margin:18px auto 0;border:1px solid #8b5cf633;background:#8b5cf610;border-radius:14px;padding:15px 18px;color:#cfc5e8;font-size:13px;line-height:1.6}
     footer{border-top:1px solid var(--line);padding:25px 0;color:#817d91;font-size:12px}
     footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:650px){header{height:auto;min-height:72px;gap:10px;padding:12px 0;flex-wrap:wrap}.header-actions{margin-left:auto;gap:7px}.updates-link{min-height:34px;padding:0 10px;font-size:11px}.tag{display:none}main{padding-top:55px}.lead{font-size:16px}.mock{grid-template-columns:105px 1fr;min-height:230px}.side{padding:15px 8px}.content{padding:19px 13px}.content h3{font-size:18px}.stats{grid-template-columns:1fr}.stat{padding:11px}.stat strong{font-size:18px}.features{grid-template-columns:1fr}.preview{margin-top:42px}}
+    @media(max-width:700px){header{height:auto;min-height:72px;gap:10px;padding:12px 0;flex-wrap:wrap}.header-actions{margin-left:auto;gap:7px}.updates-link{min-height:34px;padding:0 10px;font-size:11px}.tag{display:none}main{padding-top:55px}.lead{font-size:16px}.mock{grid-template-columns:105px 1fr;min-height:260px}.side{padding:15px 8px}.content{padding:19px 13px}.content h3{font-size:18px}.features{grid-template-columns:1fr}.preview{margin-top:42px}.requirements{padding:18px}.label-wrap{min-height:130px}}
   </style>
 </head>
 <body>
@@ -72,45 +64,40 @@
   <main class="wrap">
     <div class="hero">
       <div class="eyebrow"><span class="dot"></span> Удобная работа на ПВЗ</div>
-      <h1>Печать этикеток.<br><span class="gradient">Без лишних действий.</span></h1>
-      <p class="lead">WB-PRINTER помогает печатать этикетки с номерами ячеек, вести локальную историю операций и смотреть статистику приёмки.</p>
+      <h1>Печать этикеток.<br><span class="gradient">Только нужное.</span></h1>
+      <p class="lead">WB-PRINTER — премиальная Windows-программа для печати номера ячейки. Настройте принтер и размер этикетки, а на самой этикетке останутся только крупный номер и небольшая подпись WB-Printer.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/morofhamoi-debug/WB-Printer-Updates/releases/latest/download/WB-PRINTER-Setup.exe">
-          <span aria-hidden="true">↓</span> Скачать WB-PRINTER
-        </a>
+        <a class="btn primary" href="https://github.com/morofhamoi-debug/WB-Printer-Updates/releases/latest/download/WB-PRINTER-Setup.exe"><span aria-hidden="true">↓</span> Скачать WB-PRINTER</a>
         <a class="btn secondary" href="https://github.com/morofhamoi-debug/WB-Printer-Updates/releases/latest">История версий</a>
       </div>
-      <div class="fine">Установщик для Windows 10 и Windows 11</div>
+      <div class="fine">Установщик для Windows 10 и Windows 11 · Не требует прав администратора</div>
     </div>
     <div class="preview" aria-label="Иллюстрация интерфейса программы">
       <div class="windowbar"><i></i><i></i><i></i><span style="margin-left:8px">WB-PRINTER</span></div>
       <div class="mock">
-        <aside class="side"><b>⌂ Главная</b><span>▧ Печать</span><span>▦ Товары</span><span>▥ Статистика</span><span>⚙ Настройки</span></aside>
+        <aside class="side"><b>⌂ Главная</b><span>▤ Печать</span><span>⚙ Настройки</span></aside>
         <div class="content">
-          <h3>Добро пожаловать в WB-PRINTER</h3>
-          <p>Всё необходимое для работы — в одном приложении</p>
-          <div class="stats">
-            <div class="stat"><strong>—</strong><small>Этикеток сегодня</small></div>
-            <div class="stat"><strong>—</strong><small>Товаров обработано</small></div>
-            <div class="stat"><strong>—</strong><small>Операций в истории</small></div>
-          </div>
+          <h3>Этикетка вашей ячейки</h3>
+          <p>Чистый макет без штрихкодов и лишней информации</p>
+          <div class="label-wrap"><div class="label"><strong>А-125</strong><small>WB-Printer</small></div></div>
         </div>
       </div>
     </div>
   </main>
   <section class="wrap">
     <h2 class="section-title">Всё нужное — под рукой</h2>
-    <p class="section-sub">Простой рабочий инструмент с понятными разделами и хранением данных на вашем компьютере.</p>
+    <p class="section-sub">Сохранили премиальный интерфейс, убрали историю приёмки, статистику и базу данных. Программа сосредоточена на настройке и печати.</p>
     <div class="features">
-      <article class="feature"><div class="ico">▤</div><h3>Печать этикеток</h3><p>Подготовка и печать этикеток с номером ячейки на подключённом принтере.</p></article>
-      <article class="feature"><div class="ico">▦</div><h3>История операций</h3><p>Локальное сохранение событий и результатов отправки заданий на печать.</p></article>
-      <article class="feature"><div class="ico">▥</div><h3>Статистика</h3><p>Просмотр дневных показателей и часто используемых ячеек.</p></article>
+      <article class="feature"><div class="ico">▤</div><h3>Печать этикеток</h3><p>Крупный номер ячейки по центру и маленькая подпись WB-Printer снизу. Размер бумаги настраивается под ваш принтер.</p></article>
+      <article class="feature"><div class="ico">⌁</div><h3>Локальные настройки</h3><p>Выбор принтера, размеры этикетки и режим автопечати сохраняются в файле settings.json. SQLite не используется.</p></article>
+      <article class="feature"><div class="ico">✓</div><h3>Ничего лишнего</h3><p>Без аккаунта, облачного сервера, статистики, истории приёмки и автоматических резервных копий.</p></article>
     </div>
   </section>
   <section class="wrap">
     <h2 class="section-title">Перед установкой</h2>
     <p class="section-sub">Программа предназначена для компьютеров Windows. Для печати нужен установленный драйвер термопринтера.</p>
-    <div class="requirements"><strong>Windows 10 / 11</strong><span>Локальное хранение данных</span><span>Требуется драйвер принтера</span></div>
+    <div class="requirements"><strong>Windows 10 / 11</strong><span>Локальный файл настроек</span><span>Требуется драйвер принтера</span></div>
+    <div class="notice"><strong>Обратите внимание:</strong> прямая передача назначенной ячейки из рабочего окна WB ПВЗ пока не подключена. В текущей сборке доступна ручная печать и автопечать значений, поступающих в поле WB-Printer. Сканирование товара в WB само по себе ещё не передаёт номер ячейки в программу.</div>
   </section>
   <footer><div class="wrap"><span>© 2026 WB-PRINTER</span><span>Не является официальным приложением Wildberries.</span></div></footer>
 </body>
