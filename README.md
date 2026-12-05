@@ -1,30 +1,19 @@
-# WB-PRINTER — public updates
+# WB-PRINTER — страница загрузки
 
-This repository is the **public distribution channel** for WB-PRINTER Windows installers.
+Публичная страница программы WB-PRINTER. Исходный код приложения находится в отдельном приватном репозитории.
 
-The application source code is maintained separately in a private repository and is not published here.
+## Публикация сайта
 
-## What is published here
+GitHub Pages должен быть включён для ветки `main`, папка `/(root)`. Главная страница сайта — `index.html`.
 
-Each stable GitHub Release contains two downloadable assets:
+## Публикация новой версии
 
-- `WB-PRINTER-Setup.exe` — the Windows installer.
-- `latest.json` — version information and the SHA-256 checksum of that exact installer.
+1. Соберите установщик в приватном репозитории `WB-Printer` через GitHub Actions.
+2. Скачайте артефакт `WB-PRINTER-Windows-Installer`.
+3. Создайте новый GitHub Release в этом репозитории.
+4. Прикрепите установщик с точным именем `WB-PRINTER-Setup.exe`.
+5. Отметьте релиз как Latest.
 
-The application checks the `latest.json` asset from the latest release. When a newer version is available, WB-PRINTER offers to download the installer to the user's Downloads folder. The user closes the application and starts the installer manually.
+Кнопка «Скачать WB-PRINTER» ведёт на установщик из последнего релиза. При публикации новой версии ссылка автоматически начнёт отдавать новый файл.
 
-## Download
-
-Open **Releases** and download `WB-PRINTER-Setup.exe` from the latest stable release.
-
-## Integrity
-
-The manifest contains the release version, the installer URL, a SHA-256 checksum, and publication timestamp. WB-PRINTER verifies the checksum after downloading and refuses to use an installer that does not match it.
-
-A checksum detects accidental corruption or a mismatch between the published manifest and installer. It is not a substitute for a digitally signed Windows executable.
-
-## Release publishing
-
-Releases are built and published by GitHub Actions in the private WB-PRINTER source repository. The publishing workflow uses a fine-grained GitHub token stored there as the `WB_PRINTER_UPDATES_TOKEN` Actions secret. The token should be limited to this repository and granted **Contents: Read and write** permission.
-
-Do not upload source code, credentials, or private configuration to this repository.
+Приложение не проверяет и не устанавливает обновления автоматически. Кнопка внутри приложения открывает этот сайт.
